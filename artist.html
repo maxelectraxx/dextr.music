@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dextr. music | MaxElectra Artist Page</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for aesthetic elements -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* Define a custom color palette based on the screenshot for the dark theme */
+        :root {
+            --color-primary-dark: #12101a; /* Deep almost black purple */
+            --color-card-dark: #252438; /* Slightly darker card background */
+            --color-text-light: #e5e5e5;
+            --color-accent-cyan: #4ff7ff;
+            --color-accent-pink: #ff4faa;
+        }
+
+        body {
+            background-color: var(--color-primary-dark);
+            color: var(--color-text-light);
+            /* Keep Inter but rely on Tailwind weights for visual boldness */
+            font-family: 'Inter', sans-serif; 
+            min-height: 100vh;
+        }
+
+        /* Custom CSS for the Galaxy Hero Banner effect */
+        .galaxy-banner {
+            height: 350px;
+            background: 
+                /* Galaxy background gradient (dark blue/purple noise) */
+                radial-gradient(at 50% 50%, rgba(50, 50, 100, 0.4) 0%, rgba(18, 16, 26, 1) 70%),
+                /* Star/speckle effect (using a repeated image/gradient approximation) */
+                repeating-linear-gradient(0deg, var(--color-primary-dark), var(--color-primary-dark) 1px, rgba(255, 255, 255, 0.05) 1px, rgba(255, 255, 255, 0.05) 3px),
+                repeating-linear-gradient(90deg, var(--color-primary-dark), var(--color-primary-dark) 1px, rgba(255, 255, 255, 0.05) 1px, rgba(255, 255, 255, 0.05) 3px);
+            background-blend-mode: overlay, normal, normal;
+            background-size: 100% 100%, 3px 3px, 3px 3px;
+            position: relative; /* Essential for button positioning */
+            overflow: hidden;
+            border-radius: 0.75rem; 
+        }
+
+        /* Overlay to darken the bottom part where text sits */
+        .galaxy-banner::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(to top, rgba(18, 16, 26, 0.9) 0%, rgba(18, 16, 26, 0) 100%);
+        }
+        
+        .card-bg {
+            background-color: var(--color-card-dark);
+        }
+        
+        .sidebar-item-square {
+            width: 80px;
+            height: 80px;
+            border-radius: 0.5rem;
+        }
+        
+        /* Utility for the pink block color */
+        .bg-accent-pink-block {
+            background-color: var(--color-accent-pink);
+        }
+
+        /* Utility for the primary release color - Darker Navy */
+        .bg-primary-release {
+             background-color: #2c2a41; 
+        }
+
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        
+        <!-- Header / Nav Bar -->
+        <header class="flex justify-between items-center p-3 mb-6 rounded-xl bg-gradient-to-r from-teal-400/20 to-purple-500/20 shadow-lg">
+            <div class="text-xl font-bold text-white tracking-tight">
+                <span class="text-white">dextr.</span> <span class="text-teal-300">music pro</span>
+            </div>
+            <button class="flex items-center space-x-2 bg-teal-400 text-gray-900 px-4 py-2 rounded-full font-semibold shadow-xl hover:bg-teal-300 transition-colors">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                <span>Search with AI</span>
+            </button>
+        </header>
+
+        <!-- Hero Banner Section: MaxElectra -->
+        <section class="galaxy-banner mb-8 p-6 relative flex flex-col justify-end text-white rounded-xl shadow-2xl">
+            <!-- Text Content (Bottom Left) -->
+            <div class="relative z-10">
+                <!-- Applied tracking-tight here -->
+                <h1 class="text-6xl sm:text-7xl lg:text-8xl font-extrabold mb-2 tracking-tight" style="font-weight: 900;">MaxElectra</h1> 
+                <p class="text-xl font-medium text-gray-300">
+                    1.4M Monthly Audience
+                </p>
+            </div>
+            
+            <!-- Button Group (Positioned on the Right Side, vertically stacked) -->
+            <div class="absolute right-6 top-1/2 transform -translate-y-1/2 z-20 flex flex-col space-y-3">
+                 <button class="flex items-center justify-center space-x-2 bg-green-500 text-gray-900 w-28 py-2 rounded-full font-bold text-sm hover:bg-green-400 transition-all shadow-xl">
+                    <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                    <span>Play</span>
+                </button>
+                <button class="flex items-center justify-center space-x-2 border border-white text-white w-28 py-2 rounded-full font-bold text-sm hover:bg-white/10 transition-all">
+                    <i data-lucide="user-plus" class="w-4 h-4"></i>
+                    <span>Follow</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Main Content Grid -->
+        <main class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Left Column: Pinned & Latest Releases (Col Span 3) -->
+            <div class="lg:col-span-3 space-y-6">
+
+                <!-- Artist Pinned Card -->
+                <div class="card-bg p-4 rounded-xl shadow-lg">
+                    <h3 class="text-lg font-semibold mb-3">Artist Pinned</h3>
+                    <div class="bg-primary-release p-4 rounded-lg flex items-center space-x-4">
+                        <div class="sidebar-item-square bg-accent-pink-block flex items-center justify-center text-white text-sm font-bold">
+                            <i data-lucide="heart" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white">Give a contribution</p>
+                            <p class="text-xs text-green-400">100% goes to artist</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Latest Release Card -->
+                <div class="card-bg p-4 rounded-xl shadow-lg">
+                    <h3 class="text-lg font-semibold mb-3">Latest Release</h3>
+                    <div class="bg-primary-release p-4 rounded-lg flex items-center space-x-4">
+                        <div class="sidebar-item-square bg-accent-pink-block flex items-center justify-center">
+                            <!-- Image/Placeholder -->
+                        </div>
+                        <div>
+                            <p class="font-bold text-white">Example Album</p>
+                            <p class="text-sm text-gray-400">Album - 2025</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Column: Popular Releases List (Col Span 4) -->
+            <div class="lg:col-span-4 card-bg p-4 rounded-xl shadow-lg">
+                <h3 class="text-lg font-semibold mb-4">Popular Releases</h3>
+                
+                <div class="space-y-3 max-h-[500px] overflow-y-auto pr-2">
+                    <!-- Release Item Template -->
+                    <div class="bg-gray-700/50 hover:bg-gray-700/80 p-3 rounded-lg flex items-center space-x-3 transition-colors cursor-pointer">
+                        <i data-lucide="disc" class="w-5 h-5 text-gray-400"></i>
+                        <div class="flex-grow">
+                            <p class="font-medium text-white">Popular Release</p>
+                            <p class="text-xs text-gray-400">1,252,974</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+                    </div>
+
+                    <!-- Repeat Items -->
+                    <div class="bg-gray-700/50 hover:bg-gray-700/80 p-3 rounded-lg flex items-center space-x-3 transition-colors cursor-pointer">
+                        <i data-lucide="disc" class="w-5 h-5 text-gray-400"></i>
+                        <div class="flex-grow">
+                            <p class="font-medium text-white">Ay Okay - Radio Edit</p>
+                            <p class="text-xs text-gray-400">1,082,094</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+                    </div>
+
+                    <div class="bg-gray-700/50 hover:bg-gray-700/80 p-3 rounded-lg flex items-center space-x-3 transition-colors cursor-pointer">
+                        <i data-lucide="disc" class="w-5 h-5 text-gray-400"></i>
+                        <div class="flex-grow">
+                            <p class="font-medium text-white">Popular Release 2</p>
+                            <p class="text-xs text-gray-400">890,123</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+                    </div>
+
+                    <div class="bg-gray-700/50 hover:bg-gray-700/80 p-3 rounded-lg flex items-center space-x-3 transition-colors cursor-pointer">
+                        <i data-lucide="disc" class="w-5 h-5 text-gray-400"></i>
+                        <div class="flex-grow">
+                            <p class="font-medium text-white">Deep Space Runner</p>
+                            <p class="text-xs text-gray-400">650,442</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+                    </div>
+
+                     <div class="bg-gray-700/50 hover:bg-gray-700/80 p-3 rounded-lg flex items-center space-x-3 transition-colors cursor-pointer">
+                        <i data-lucide="disc" class="w-5 h-5 text-gray-400"></i>
+                        <div class="flex-grow">
+                            <p class="font-medium text-white">Midnight Drive</p>
+                            <p class="text-xs text-gray-400">410,128</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Grids (Col Span 5) -->
+            <div class="lg:col-span-5 space-y-6">
+
+                <!-- Singles and EP's Grid -->
+                <div class="card-bg p-4 rounded-xl shadow-lg">
+                    <h3 class="text-lg font-semibold mb-4">Singles and EP's</h3>
+                    <div class="grid grid-cols-3 gap-4">
+                        <!-- Single Release Block (3x3 grid) -->
+                        <div class="aspect-square bg-primary-release rounded-lg hover:opacity-80 transition-opacity cursor-pointer"></div>
+                        <div class="aspect-square bg-primary-release rounded-lg hover:opacity-80 transition-opacity cursor-pointer"></div>
+                        <div class="aspect-square bg-primary-release rounded-lg hover:opacity-80 transition-opacity cursor-pointer"></div>
+                    </div>
+                </div>
+
+                <!-- Albums And Compilations Grid -->
+                <div class="card-bg p-4 rounded-xl shadow-lg">
+                    <h3 class="text-lg font-semibold mb-4">Albums And Compilations</h3>
+                    <div class="grid grid-cols-3 gap-4">
+                        <!-- Album Release Block (3x3 grid) -->
+                        <div class="aspect-square bg-primary-release rounded-lg hover:opacity-80 transition-opacity cursor-pointer"></div>
+                        <div class="aspect-square bg-primary-release rounded-lg hover:opacity-80 transition-opacity cursor-pointer"></div>
+                        <div class="aspect-square bg-primary-release rounded-lg hover:opacity-80 transition-opacity cursor-pointer"></div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
